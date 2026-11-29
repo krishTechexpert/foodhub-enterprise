@@ -1,22 +1,19 @@
-# Learning Log
+## Day 1 Notes
 
-## Day 1
+### Concepts Learned
 
-### Date
+- npm vs npx
+- Local vs Global packages
+- package.json
+- package-lock.json
+- Semantic Versioning (^)
+- Dependencies vs DevDependencies
+- npm install
+- npm ci
+- Dependency Resolution
 
-29-Nov-2026
+### Key Learning
 
-### Topics Learned
+npm install performs dependency resolution.
 
-- Project Planning
-- Enterprise Architecture
-- SQL vs PostgreSQL
-- GitHub Repository Setup
-
-### Challenges
-
-- MySQL Root Password Issue
-
-### Next Goal
-
-- Backend Setup using Node.js + TypeScript
+npm ci skips dependency resolution and installs exact versions from package-lock.json.
