@@ -1,3 +1,18 @@
-// Same Rules
-// Same Build Process
- // Same Output
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    "strict": true,
+    "sourceMap": true,
+
+    "esModuleInterop": true,
+
+    "types": ["node"],
+
+    "skipLibCheck": true
+  }
+}
