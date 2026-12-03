@@ -1,8 +1,13 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-const fs_1 = __importDefault(require("fs"));
-console.log(fs_1.default.readFileSync);
+import express from "express";
+const app = express();
+const PORT = 5000;
+app.get("/health", (req, res) => {
+    return res.status(200).json({
+        status: "UP",
+        service: "foodhub-backend",
+    });
+});
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
 //# sourceMappingURL=server.js.map
