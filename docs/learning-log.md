@@ -358,3 +358,143 @@ Phase 1 - Backend Foundation
 - Environment Variables
 - Config Module
 - Error Handling Architecture
+
+
+# Day 4
+
+## Topics Learned
+
+### Environment Variables
+
+- dotenv
+- .env
+- .env.example
+- process.env
+
+### Configuration Layer
+
+Created:
+
+src/config/env.ts
+
+Benefits:
+
+- Centralized configuration
+- Avoid hardcoded values
+- Easier deployment
+
+---
+
+### Build Time vs Runtime
+
+Build Time:
+
+- TypeScript
+- tsx
+- ESLint
+- Prettier
+- @types/*
+
+Runtime:
+
+- Express
+- dotenv
+- jsonwebtoken
+- bcrypt
+- redis
+
+---
+
+### Git Ignore
+
+Learned:
+
+.gitignore only ignores new files.
+
+Already tracked files require:
+
+git rm --cached fileName
+
+Example:
+
+git rm --cached .env
+
+---
+
+### Global Error Handling
+
+Created:
+
+error.middleware.ts
+
+Benefits:
+
+- Centralized error handling
+- No repeated try/catch in controllers
+- Consistent API responses
+
+---
+
+### Custom Error Class
+
+Created:
+
+AppError
+
+Concepts Learned:
+
+- extends Error
+- super()
+- Parent Class vs Child Class
+- instanceof
+
+Example:
+
+throw new AppError(
+  404,
+  "Food not found"
+);
+
+---
+
+### Enterprise Architecture
+
+Route
+ ↓
+Controller
+ ↓
+Service
+ ↓
+Error Middleware
+
+Controller:
+
+- Handles HTTP
+
+Service:
+
+- Handles Business Logic
+
+Error Middleware:
+
+- Handles Exceptions
+
+---
+
+## Project Status
+
+Completed:
+
+- [x] Express Setup
+- [x] TypeScript Setup
+- [x] Middleware
+- [x] Route Layer
+- [x] Controller Layer
+- [x] Service Layer
+- [x] Environment Variables
+- [x] Global Error Handling
+- [x] Custom Error Handling
+
+Current Phase:
+
+Backend Foundation
