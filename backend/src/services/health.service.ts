@@ -1,7 +1,8 @@
-export const getHealthStatus = () => {
-    return {
-      status: "UP",
-      service: "foodhub-backend",
-      timestamp: new Date().toISOString(),
-    };
-  };
+import AppError from "../utills/app-error.js";
+export const getHealthStatus = async () => {
+
+  throw new AppError(400,
+    "Database Down"
+  );
+
+};

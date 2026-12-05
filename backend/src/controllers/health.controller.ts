@@ -1,14 +1,13 @@
 import { Request, Response } from "express";
 import {getHealthStatus} from "../services/health.service.js"
-import AppError from "../utills/app-error.js";
-export const getHealth = (
+
+export const getHealth = async (
   req: Request,
-  res: Response
+  res: Response,
 ) => {
-  // const health =  getHealthStatus()
-  // return res.status(200).json(health)
-  throw new AppError(
-    404,
-    "Health endpoint not available"
-  );
+
+    const data =  await getHealthStatus()
+    console.log(data)
+    return res.status(200).json(data)
+  
 };

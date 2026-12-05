@@ -498,3 +498,429 @@ Completed:
 Current Phase:
 
 Backend Foundation
+
+
+# Day 5
+
+## Date
+
+05-Dec-2026
+
+---
+
+## Topics Learned
+
+### Async Programming
+
+Learned why backend applications use asynchronous operations.
+
+Real-world examples:
+
+- Database queries
+- Redis operations
+- JWT verification
+- API calls
+- File uploads
+
+Example:
+
+```ts
+export const getHealthStatus = async () => {
+  return {
+    status: "UP",
+  };
+};
+```
+
+---
+
+### Promise
+
+Concept:
+
+```text
+A value that will be available now or in the future.
+```
+
+Learned:
+
+```ts
+Promise.resolve()
+Promise.reject()
+```
+
+---
+
+### async and await
+
+Before:
+
+```ts
+promise.then(...)
+```
+
+After:
+
+```ts
+const data = await promise;
+```
+
+Benefits:
+
+- Cleaner code
+- Easier readability
+- Sequential flow
+
+---
+
+### Async Service Layer
+
+Created async service methods.
+
+Example:
+
+```ts
+export const getHealthStatus = async () => {
+  return {
+    status: "UP",
+  };
+};
+```
+
+---
+
+### Async Controller
+
+Learned:
+
+```ts
+await
+```
+
+can only be used inside:
+
+```ts
+async function
+```
+
+Example:
+
+```ts
+export const getHealth = async (
+  req,
+  res
+) => {
+
+  const data =
+    await getHealthStatus();
+
+  return res.json(data);
+
+};
+```
+
+---
+
+### Error Propagation
+
+Flow:
+
+```text
+Service
+ ↓
+Throw Error
+ ↓
+Controller
+ ↓
+next(error)
+ ↓
+Global Error Middleware
+ ↓
+Response
+```
+
+---
+
+### AppError
+
+Created custom error class.
+
+```ts
+export class AppError
+extends Error {
+
+  constructor(
+    public statusCode: number,
+    message: string
+  ) {
+
+    super(message);
+
+  }
+
+}
+```
+
+Concepts Learned:
+
+- extends
+- inheritance
+- parent class
+- child class
+- super()
+- instanceof
+
+---
+
+### Error vs AppError
+
+Normal System Error:
+
+```ts
+throw new Error(
+  "Database Down"
+);
+```
+
+Custom Application Error:
+
+```ts
+throw new AppError(
+  404,
+  "Food Not Found"
+);
+```
+
+Benefits:
+
+- Correct HTTP status code
+- Better error classification
+- Cleaner error handling
+
+---
+
+### Async Error Handling
+
+Traditional approach:
+
+```ts
+try {
+
+}
+catch(error){
+
+  next(error);
+
+}
+```
+
+Problem:
+
+```text
+Repeated in every controller
+```
+
+---
+
+### asyncHandler Utility
+
+Created:
+
+```text
+src/utils/async-handler.ts
+```
+
+Purpose:
+
+```text
+Catch async errors automatically
+```
+
+Implementation:
+
+```ts
+export const asyncHandler =
+  (fn: Function) =>
+  (req, res, next) => {
+
+    Promise.resolve(
+      fn(req, res, next)
+    ).catch(next);
+
+  };
+```
+
+Benefits:
+
+- Eliminates repetitive try/catch
+- Cleaner controllers
+- Centralized error flow
+
+---
+
+### Higher Order Function (HOF)
+
+Learned:
+
+A Higher Order Function is a function that:
+
+- Accepts another function
+- Returns another function
+
+Example:
+
+```ts
+asyncHandler(fn)
+```
+
+Why asyncHandler is HOF:
+
+```ts
+Accepts fn
+Returns function
+```
+
+---
+
+### Closure
+
+Learned:
+
+Returned functions remember variables from their parent scope even after the parent function has finished execution.
+
+Example:
+
+```ts
+asyncHandler(getHealth)
+```
+
+The returned function remembers:
+
+```ts
+fn = getHealth
+```
+
+using closure.
+
+---
+
+### Request Lifecycle With asyncHandler
+
+```text
+Request
+ ↓
+Route
+ ↓
+asyncHandler
+ ↓
+Controller
+ ↓
+Service
+ ↓
+Error ?
+ ↓
+next(error)
+ ↓
+Global Error Middleware
+ ↓
+Response
+```
+
+---
+
+## Important Backend Principles
+
+### Thin Controller
+
+Controller should:
+
+- Read request
+- Call service
+- Return response
+
+Avoid:
+
+- Business logic
+- Database logic
+- Validation logic
+
+---
+
+### Fat Service
+
+Service should contain:
+
+- Business rules
+- Calculations
+- Processing logic
+
+---
+
+### Separation of Concerns
+
+Route:
+
+```text
+Mapping
+```
+
+Controller:
+
+```text
+HTTP Layer
+```
+
+Service:
+
+```text
+Business Layer
+```
+
+Middleware:
+
+```text
+Cross-cutting concerns
+```
+
+Error Handler:
+
+```text
+Exception management
+```
+
+---
+
+## Project Status
+
+Completed:
+
+- [x] Express Setup
+- [x] TypeScript Setup
+- [x] Middleware
+- [x] Route Layer
+- [x] Controller Layer
+- [x] Service Layer
+- [x] Environment Configuration
+- [x] Global Error Handling
+- [x] AppError
+- [x] Async Programming
+- [x] Async Error Handling
+- [x] asyncHandler Utility
+- [x] Higher Order Functions
+- [x] Closures
+
+Current Phase:
+
+Backend Foundation (Completed)
+
+---
+
+## Next Session Goals
+
+- Request Validation
+- Zod
+- Validation Middleware
+- API Response Standardization
+- HTTP Status Codes
+- Authentication Flow
+- JWT Basics
