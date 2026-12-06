@@ -1138,3 +1138,359 @@ Execution Order:
 ```
 
 Controller executes only if validation succeeds.
+
+# Day 6 (Part 2)
+
+## Topics Learned
+
+### Session-Based Authentication
+
+Implemented:
+
+```text
+POST /auth/login
+GET /auth/profile
+```
+
+Flow:
+
+```text
+User Login
+ ↓
+Server Creates Session
+ ↓
+Session Stored In Memory
+ ↓
+Session ID Returned
+```
+
+---
+
+### Session Store
+
+Created:
+
+```text
+src/services/session.service.ts
+```
+
+Used:
+
+```ts
+const sessions =
+  new Map<string, Session>();
+```
+
+Purpose:
+
+Store active user sessions.
+
+Example:
+
+```text
+session-id
+      ↓
+User Data
+```
+
+---
+
+### Session Creation
+
+Implemented:
+
+```ts
+createSession()
+```
+
+Responsibilities:
+
+- Generate Session ID
+- Store User Information
+- Return Session ID
+
+---
+
+### Session Lookup
+
+Implemented:
+
+```ts
+getSession()
+```
+
+Purpose:
+
+Retrieve user information from session store.
+
+---
+
+### Protected Routes
+
+Created:
+
+```text
+GET /auth/profile
+```
+
+Access requires:
+
+```http
+session-id
+```
+
+header.
+
+---
+
+### Session Middleware
+
+Created:
+
+```text
+src/middlewares/session.middleware.ts
+```
+
+Responsibilities:
+
+- Read session-id header
+- Validate session exists
+- Load current user
+- Attach user to request
+
+Example:
+
+```ts
+(req as any).user
+```
+
+---
+
+### Authentication Flow
+
+Login:
+
+```http
+POST /auth/login
+```
+
+Response:
+
+```json
+{
+  "success": true,
+  "sessionId": "..."
+}
+```
+
+---
+
+Protected Route:
+
+```http
+GET /auth/profile
+```
+
+Header:
+
+```http
+session-id: <session-id>
+```
+
+Response:
+
+```json
+{
+  "success": true,
+  "user": {
+    "userId": 1,
+    "email": "krishna@gmail.com"
+  }
+}
+```
+
+---
+
+### Stateful Authentication
+
+Session Authentication is:
+
+```text
+Stateful
+```
+
+Reason:
+
+Server stores login state.
+
+Example:
+
+```text
+session-id
+      ↓
+user data
+```
+
+stored on server.
+
+---
+
+### Stateless Authentication
+
+JWT Authentication is:
+
+```text
+Stateless
+```
+
+Reason:
+
+Server does not store login state.
+
+Token contains user information and is verified using a secret key.
+
+---
+
+### Session Authentication Problems
+
+#### Problem 1: Server Restart
+
+Current implementation uses:
+
+```ts
+Map()
+```
+
+stored in memory.
+
+After:
+
+```bash
+Ctrl + C
+npm run dev
+```
+
+all sessions disappear.
+
+Result:
+
+```json
+{
+  "success": false,
+  "message": "Invalid session"
+}
+```
+
+---
+
+#### Problem 2: Horizontal Scaling
+
+Example:
+
+```text
+Server A
+Server B
+```
+
+Session created on:
+
+```text
+Server A
+```
+
+Request reaches:
+
+```text
+Server B
+```
+
+Session unavailable.
+
+Solution:
+
+```text
+Redis
+Database
+Distributed Cache
+```
+
+---
+
+#### Problem 3: Server Memory Usage
+
+Server must store:
+
+```text
+All active sessions
+```
+
+As users grow:
+
+```text
+More sessions
+More memory
+More infrastructure
+```
+
+---
+
+### Why Banks Often Use Sessions
+
+Advantages:
+
+- Immediate logout
+- Session revocation
+- Device tracking
+- Audit logging
+- Fraud detection
+
+Example:
+
+```text
+Delete session
+ ↓
+User instantly logged out
+```
+
+Financial systems often use:
+
+```text
+Redis-backed Sessions
+Hybrid Token + Session Architecture
+```
+
+instead of pure JWT.
+
+---
+
+### Session vs JWT
+
+Session:
+
+```text
+State stored on server
+```
+
+JWT:
+
+```text
+State stored in token
+```
+
+Session:
+
+```text
+Stateful
+```
+
+JWT:
+
+```text
+Stateless
+```
+
+---
+
+## Key Learning
+
+JWT was created to solve many scaling and state-management problems present in traditional session authentication systems.
