@@ -924,3 +924,217 @@ Backend Foundation (Completed)
 - HTTP Status Codes
 - Authentication Flow
 - JWT Basics
+
+### Validate Middleware
+
+Created:
+
+```text
+src/middlewares/validate.middleware.ts
+```
+
+Implementation:
+
+```ts
+import {
+  Request,
+  Response,
+  NextFunction,
+} from "express";
+
+import { z } from "zod";
+
+import AppError from "../utills/app-error.js";
+
+export const validate =
+  (schema: z.ZodType) =>
+  (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ) => {
+
+    const result =
+      schema.safeParse(req.body);
+
+    if (!result.success) {
+
+      const message =
+        result.error.issues
+          .map(issue => issue.message)
+          .join(",");
+
+      return next(
+        new AppError(
+          400,
+          message
+        )
+      );
+    }
+
+    next();
+  };
+```
+
+#### Responsibilities
+
+- Validate incoming request body.
+- Prevent invalid requests from reaching controllers.
+- Generate standardized validation errors.
+- Forward validation failures to Global Error Middleware.
+
+---
+
+#### Why Middleware?
+
+Without middleware:
+
+```text
+Controller A
+Validation Code
+
+Controller B
+Validation Code
+
+Controller C
+Validation Code
+```
+
+Duplicate code.
+
+---
+
+With middleware:
+
+```text
+Request
+ ↓
+Validate Middleware
+ ↓
+Controller
+ ↓
+Service
+```
+
+Validation logic is reusable.
+
+---
+
+#### Why Higher Order Function?
+
+```ts
+validate(registerSchema)
+```
+
+The function accepts:
+
+```ts
+schema
+```
+
+and returns another function:
+
+```ts
+(req, res, next) => {}
+```
+
+Therefore:
+
+```text
+Higher Order Function (HOF)
+```
+
+---
+
+#### Why Closure?
+
+When application starts:
+
+```ts
+validate(registerSchema)
+```
+
+the returned middleware remembers:
+
+```ts
+registerSchema
+```
+
+through closure.
+
+Later when requests arrive:
+
+```http
+POST /auth/register
+```
+
+the middleware still has access to:
+
+```ts
+registerSchema
+```
+
+even though the outer function execution finished long ago.
+
+---
+
+#### Success Flow
+
+```text
+Request
+ ↓
+safeParse()
+ ↓
+success = true
+ ↓
+next()
+ ↓
+Controller
+ ↓
+Service
+ ↓
+Response
+```
+
+---
+
+#### Failure Flow
+
+```text
+Request
+ ↓
+safeParse()
+ ↓
+success = false
+ ↓
+AppError(400)
+ ↓
+next(error)
+ ↓
+Global Error Middleware
+ ↓
+400 Bad Request
+```
+
+---
+
+#### Route Usage
+
+```ts
+router.post(
+  "/register",
+  validate(registerSchema),
+  register
+);
+```
+
+Execution Order:
+
+```text
+1. Validation Middleware
+2. Controller
+3. Service
+4. Response
+```
+
+Controller executes only if validation succeeds.
